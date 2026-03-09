@@ -1,0 +1,19 @@
+rules:
+  - id: jwt-no-verification
+    message: >
+      V13: JWT token is decoded without signature verification. An attacker
+      can forge tokens with arbitrary claims. Always use jwt.verify() with
+      a secret or public key instead of jwt.decode().
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          jwt.decode($TOKEN)
+      - pattern: |
+          jwt.decode($TOKEN, { complete: true })
+      - pattern: |
+          jsonwebtoken.decode($TOKEN)
+      - pattern: |
+          jose.decodeJwt($TOKEN)
+      - pattern: |
+          jwt.verify($TOKEN, "")

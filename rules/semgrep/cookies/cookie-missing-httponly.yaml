@@ -1,0 +1,15 @@
+rules:
+  - id: cookie-missing-httponly
+    message: >
+      V25: Cookie is set without the HttpOnly flag. Without HttpOnly,
+      cookies are accessible via JavaScript and vulnerable to XSS-based
+      theft. Set httpOnly: true on all session and auth cookies.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          res.cookie($NAME, $VALUE, { ..., httpOnly: false, ... })
+      - pattern: |
+          cookies().set($NAME, $VALUE, { ..., httpOnly: false, ... })
+      - pattern: |
+          serialize($NAME, $VALUE, { ..., httpOnly: false, ... })

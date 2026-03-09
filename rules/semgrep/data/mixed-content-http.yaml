@@ -1,0 +1,21 @@
+rules:
+  - id: mixed-content-http
+    message: >
+      V28: HTTP URL used for API calls or resource loading. Mixed content
+      over HTTP is vulnerable to man-in-the-middle attacks. Use HTTPS for
+      all external requests and resource URLs.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          fetch("http://...")
+      - pattern: |
+          axios.get("http://...")
+      - pattern: |
+          axios.post("http://...")
+      - pattern: |
+          $HTTP.get("http://...")
+      - pattern: |
+          src="http://..."
+      - pattern: |
+          href="http://..."

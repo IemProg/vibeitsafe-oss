@@ -1,0 +1,17 @@
+rules:
+  - id: missing-x-frame-options
+    message: >
+      V27: X-Frame-Options header is not set, allowing your site to be
+      embedded in iframes on any domain. This enables clickjacking attacks.
+      Set X-Frame-Options to DENY or SAMEORIGIN.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          "X-Frame-Options": "ALLOW-FROM ..."
+      - pattern: |
+          res.setHeader("X-Frame-Options", "ALLOW-FROM ...")
+      - pattern: |
+          helmet({ frameguard: false })
+      - pattern: |
+          helmet({ frameguard: { action: "allow-from" } })

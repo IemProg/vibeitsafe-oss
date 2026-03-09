@@ -1,0 +1,15 @@
+rules:
+  - id: missing-hsts
+    message: >
+      V14: Strict-Transport-Security (HSTS) header is not configured or has
+      a short max-age. HSTS ensures browsers always use HTTPS, preventing
+      downgrade attacks. Set max-age to at least 31536000 (one year).
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          "Strict-Transport-Security": "max-age=0"
+      - pattern: |
+          res.setHeader("Strict-Transport-Security", "max-age=0")
+      - pattern: |
+          "Strict-Transport-Security": "max-age=86400"

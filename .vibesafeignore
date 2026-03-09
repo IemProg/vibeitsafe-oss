@@ -1,0 +1,11 @@
+# VibeSafe ignore patterns
+node_modules/
+.next/
+dist/
+build/
+.git/
+*.test.*
+*.spec.*
+__tests__/
+coverage/
+.vibesafe/

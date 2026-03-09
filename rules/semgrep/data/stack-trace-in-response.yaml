@@ -1,0 +1,19 @@
+rules:
+  - id: stack-trace-in-response
+    message: >
+      V29: Stack trace or error details are sent in the HTTP response.
+      Stack traces reveal internal file paths, dependencies, and logic
+      that help attackers. Return generic error messages in production.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          res.json({ ..., stack: $ERR.stack, ... })
+      - pattern: |
+          res.send($ERR.stack)
+      - pattern: |
+          res.status($CODE).json({ ..., error: $ERR.message, stack: $ERR.stack, ... })
+      - pattern: |
+          return NextResponse.json({ ..., stack: $ERR.stack, ... })
+      - pattern: |
+          res.json({ ..., error: $ERR.stack, ... })

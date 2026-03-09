@@ -1,0 +1,19 @@
+name: Boundary Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure no Pro code in OSS
+        run: |
+          # Check for any references to Pro-only features
+          if grep -r "phase2\|phase3\|vibesafe-pro\|pro-server" src/ --include="*.ts" | grep -v "pro-client.ts" | grep -v "// Pro"; then
+            echo "ERROR: Pro code references found in OSS codebase"
+            exit 1
+          fi
+          echo "✓ No Pro code found in OSS"

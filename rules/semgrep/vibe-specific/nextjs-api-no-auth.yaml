@@ -1,0 +1,29 @@
+rules:
+  - id: nextjs-api-no-auth
+    message: >
+      V09: Next.js API route handler does not appear to check authentication.
+      API routes are publicly accessible by default. Add session or token
+      verification to prevent unauthorized access.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          export default function $HANDLER(req, res) {
+            ...
+            res.status(200).json(...)
+          }
+      - pattern: |
+          export default async function $HANDLER(req, res) {
+            ...
+            res.status(200).json(...)
+          }
+      - pattern: |
+          export async function GET($REQ) {
+            ...
+            return NextResponse.json(...)
+          }
+      - pattern: |
+          export async function POST($REQ) {
+            ...
+            return NextResponse.json(...)
+          }

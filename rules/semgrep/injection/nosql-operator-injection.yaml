@@ -1,0 +1,23 @@
+rules:
+  - id: nosql-operator-injection
+    message: >
+      V22: User input is passed directly into a NoSQL query without
+      sanitization. Attackers can inject operators like $gt, $ne, or $regex
+      to bypass authentication or extract data. Validate and sanitize input.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          $COLLECTION.find(req.body)
+      - pattern: |
+          $COLLECTION.find({ ..., $FIELD: req.body.$INPUT })
+      - pattern: |
+          $COLLECTION.findOne(req.body)
+      - pattern: |
+          $COLLECTION.findOne({ ..., $FIELD: req.body.$INPUT })
+      - pattern: |
+          $COLLECTION.find(req.query)
+      - pattern: |
+          $COLLECTION.deleteMany(req.body)
+      - pattern: |
+          $COLLECTION.updateMany(req.body, ...)

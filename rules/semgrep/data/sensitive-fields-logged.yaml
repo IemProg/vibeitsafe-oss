@@ -1,0 +1,23 @@
+rules:
+  - id: sensitive-fields-logged
+    message: >
+      V10: Sensitive data (passwords, tokens, SSN, credit cards) is being
+      logged. Logs are often stored in plain text and accessible to many
+      people. Redact sensitive fields before logging.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          console.log(..., $OBJ.password, ...)
+      - pattern: |
+          console.log(..., $OBJ.token, ...)
+      - pattern: |
+          console.log(..., $OBJ.ssn, ...)
+      - pattern: |
+          console.log(..., $OBJ.creditCard, ...)
+      - pattern: |
+          console.log(..., $OBJ.secret, ...)
+      - pattern: |
+          logger.info(..., $OBJ.password, ...)
+      - pattern: |
+          console.log("...", req.body)

@@ -1,0 +1,17 @@
+rules:
+  - id: session-fixation
+    message: >
+      V07: Session ID is not regenerated after authentication. An attacker
+      can fixate a session ID before login and hijack the session afterward.
+      Always regenerate the session after successful authentication.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          req.session.user = $USER
+      - pattern: |
+          req.session.userId = $ID
+      - pattern: |
+          req.session.authenticated = true
+      - pattern: |
+          session.user = $USER

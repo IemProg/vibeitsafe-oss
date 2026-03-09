@@ -1,0 +1,23 @@
+rules:
+  - id: response-over-exposure
+    message: >
+      V10: Full database record returned in API response without field
+      filtering. This may expose sensitive fields like passwords, tokens,
+      or internal IDs. Select only the fields the client needs.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          res.json($MODEL.findMany())
+      - pattern: |
+          res.json(await $MODEL.findMany())
+      - pattern: |
+          res.json($MODEL.find({}))
+      - pattern: |
+          res.json(await $MODEL.find({}))
+      - pattern: |
+          return NextResponse.json(await $MODEL.findMany())
+      - pattern: |
+          res.json(await $MODEL.findUnique(...))
+      - pattern: |
+          res.json(users)

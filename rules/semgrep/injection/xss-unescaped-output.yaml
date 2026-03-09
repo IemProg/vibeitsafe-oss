@@ -1,0 +1,19 @@
+rules:
+  - id: xss-unescaped-output
+    message: >
+      V17: Unescaped user input rendered in HTML. Using dangerouslySetInnerHTML
+      in React or innerHTML in the DOM allows XSS attacks. Sanitize HTML with
+      DOMPurify or use safe text rendering methods.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          dangerouslySetInnerHTML={{ __html: $INPUT }}
+      - pattern: |
+          $EL.innerHTML = $INPUT
+      - pattern: |
+          document.write($INPUT)
+      - pattern: |
+          $EL.outerHTML = $INPUT
+      - pattern: |
+          dangerouslySetInnerHTML={{ __html: req.body.$FIELD }}

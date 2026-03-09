@@ -1,0 +1,19 @@
+rules:
+  - id: verbose-error-message
+    message: >
+      V26: Detailed error message returned to the client. Verbose errors
+      expose internal implementation details. Catch errors and return
+      generic messages; log the details server-side only.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          res.status(500).json({ error: $ERR.message })
+      - pattern: |
+          res.status(500).send($ERR.message)
+      - pattern: |
+          return NextResponse.json({ error: $ERR.message }, { status: 500 })
+      - pattern: |
+          res.json({ error: $ERR.toString() })
+      - pattern: |
+          res.status(500).json({ message: $ERR.message, stack: ... })

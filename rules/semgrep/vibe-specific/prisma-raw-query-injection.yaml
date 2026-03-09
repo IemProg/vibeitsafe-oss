@@ -1,0 +1,19 @@
+rules:
+  - id: prisma-raw-query-injection
+    message: >
+      V04: Prisma $queryRawUnsafe or $executeRawUnsafe is called with string
+      concatenation or template literals. This is vulnerable to SQL injection.
+      Use $queryRaw with tagged template literals for parameterized queries.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          $queryRawUnsafe(...)
+      - pattern: |
+          $executeRawUnsafe(...)
+      - pattern: |
+          prisma.$queryRawUnsafe($QUERY)
+      - pattern: |
+          prisma.$executeRawUnsafe($QUERY)
+      - pattern: |
+          $queryRaw(`...${...}...`)

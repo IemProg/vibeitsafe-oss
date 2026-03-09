@@ -1,0 +1,17 @@
+rules:
+  - id: clerk-middleware-missing
+    message: >
+      V06: Clerk authentication middleware may not be properly configured.
+      Ensure clerkMiddleware or authMiddleware is applied to protect routes.
+      Without middleware, API routes and pages are publicly accessible.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          export default clerkMiddleware()
+      - pattern: |
+          export default authMiddleware({ publicRoutes: ["/(.*)" ] })
+      - pattern: |
+          authMiddleware({ publicRoutes: [/(.*)/] })
+      - pattern: |
+          clerkMiddleware({ publicRoutes: ["/(.*)" ] })

@@ -1,0 +1,23 @@
+{
+  "name": "vibesafe_scan",
+  "description": "Run a VibeSafe security scan on the current project. Detects hardcoded secrets, auth gaps, CORS misconfigurations, Supabase RLS issues, Stripe webhook vulnerabilities, and other common vibe-coding security problems. Returns findings as JSON sorted by severity.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Path to scan. Defaults to current directory if not specified."
+      },
+      "format": {
+        "type": "string",
+        "enum": ["json", "text"],
+        "description": "Output format. Default: json.",
+        "default": "json"
+      }
+    },
+    "required": []
+  },
+  "execute": {
+    "command": "npx vibesafe scan --output ${format:-json} ${path:-.} 2>/dev/null"
+  }
+}

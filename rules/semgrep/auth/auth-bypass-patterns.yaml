@@ -1,0 +1,17 @@
+rules:
+  - id: auth-bypass-patterns
+    message: >
+      V06: Authentication check can be bypassed. Patterns like checking for
+      a token's existence without verifying it, or short-circuiting auth
+      logic, allow attackers to access protected resources.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          if ($TOKEN) { ... }
+      - pattern: |
+          if (req.headers.authorization) { ... }
+      - pattern: |
+          $AUTH = req.headers["authorization"]
+      - pattern: |
+          if (req.cookies.token) { ... }

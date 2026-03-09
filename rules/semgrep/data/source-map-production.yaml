@@ -1,0 +1,21 @@
+rules:
+  - id: source-map-production
+    message: >
+      V24: Source maps are enabled in production. Source maps expose your
+      original source code, making it easy for attackers to find
+      vulnerabilities. Disable source maps in production builds.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          devtool: "source-map"
+      - pattern: |
+          devtool: "cheap-module-source-map"
+      - pattern: |
+          devtool: "eval-source-map"
+      - pattern: |
+          productionSourceMap: true
+      - pattern: |
+          sourceMap: true
+      - pattern: |
+          generateSourceMap: true

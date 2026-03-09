@@ -1,0 +1,17 @@
+rules:
+  - id: cookie-missing-samesite
+    message: >
+      V25: Cookie is set with SameSite=None, allowing it to be sent in
+      cross-site requests. This weakens CSRF protection. Use SameSite=Strict
+      or SameSite=Lax for session and auth cookies.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          res.cookie($NAME, $VALUE, { ..., sameSite: "none", ... })
+      - pattern: |
+          res.cookie($NAME, $VALUE, { ..., sameSite: "None", ... })
+      - pattern: |
+          cookies().set($NAME, $VALUE, { ..., sameSite: "none", ... })
+      - pattern: |
+          serialize($NAME, $VALUE, { ..., sameSite: "none", ... })

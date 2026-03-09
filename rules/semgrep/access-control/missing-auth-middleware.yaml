@@ -1,0 +1,21 @@
+rules:
+  - id: missing-auth-middleware
+    message: >
+      V09: Express route handler does not use authentication middleware.
+      Add an auth middleware function to protect sensitive endpoints from
+      unauthorized access.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          app.get($ROUTE, (req, res) => { ... })
+      - pattern: |
+          app.post($ROUTE, (req, res) => { ... })
+      - pattern: |
+          app.get($ROUTE, async (req, res) => { ... })
+      - pattern: |
+          app.post($ROUTE, async (req, res) => { ... })
+      - pattern: |
+          router.get($ROUTE, (req, res) => { ... })
+      - pattern: |
+          router.post($ROUTE, (req, res) => { ... })

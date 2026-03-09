@@ -1,0 +1,19 @@
+rules:
+  - id: api-no-input-validation
+    message: >
+      V23: Request body is used directly without input validation or schema
+      parsing. Use a validation library like Zod, Yup, or Joi to validate
+      and sanitize all user input before processing.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          const { ... } = req.body
+      - pattern: |
+          const $DATA = req.body
+      - pattern: |
+          const { ... } = request.body
+      - pattern: |
+          const $DATA = await request.json()
+      - pattern: |
+          const { ... } = await request.json()

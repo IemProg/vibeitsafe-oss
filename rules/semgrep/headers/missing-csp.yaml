@@ -1,0 +1,17 @@
+rules:
+  - id: missing-csp
+    message: >
+      V14: Content-Security-Policy header is not set or uses unsafe directives.
+      CSP prevents XSS by controlling which scripts and resources can load.
+      Avoid 'unsafe-inline' and 'unsafe-eval' in script-src.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          "Content-Security-Policy": "... unsafe-inline ..."
+      - pattern: |
+          "Content-Security-Policy": "... unsafe-eval ..."
+      - pattern: |
+          res.setHeader("Content-Security-Policy", "... unsafe-inline ...")
+      - pattern: |
+          res.setHeader("Content-Security-Policy", "... unsafe-eval ...")

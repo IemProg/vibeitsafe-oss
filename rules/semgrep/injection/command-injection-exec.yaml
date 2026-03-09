@@ -1,0 +1,23 @@
+rules:
+  - id: command-injection-exec
+    message: >
+      V08: User input is passed to a shell command via exec, execSync, or
+      spawn with shell:true. This enables command injection. Use execFile
+      or spawn with an argument array and shell:false.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          exec($CMD + $INPUT)
+      - pattern: |
+          exec(`...${...}...`)
+      - pattern: |
+          execSync($CMD + $INPUT)
+      - pattern: |
+          execSync(`...${...}...`)
+      - pattern: |
+          spawn($CMD, { shell: true })
+      - pattern: |
+          child_process.exec(...)
+      - pattern: |
+          child_process.execSync(...)

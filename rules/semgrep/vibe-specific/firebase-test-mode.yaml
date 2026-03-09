@@ -1,0 +1,17 @@
+rules:
+  - id: firebase-test-mode
+    message: >
+      V03: Firebase security rules appear to be in test mode, allowing
+      unrestricted read/write access. This exposes your entire database to the
+      public internet. Deploy proper security rules before going to production.
+    severity: ERROR
+    languages: [generic]
+    pattern-either:
+      - pattern: |
+          allow read, write: if true
+      - pattern: |
+          allow read, write: if request.time < ...
+      - pattern: |
+          allow read: if true
+      - pattern: |
+          allow write: if true

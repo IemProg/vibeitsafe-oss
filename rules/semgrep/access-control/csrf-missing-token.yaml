@@ -1,0 +1,21 @@
+rules:
+  - id: csrf-missing-token
+    message: >
+      V19: Form or state-changing endpoint does not verify a CSRF token.
+      Without CSRF protection, attackers can trick authenticated users into
+      making unintended requests. Add CSRF token validation.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          app.post($ROUTE, (req, res) => { ... })
+      - pattern: |
+          app.put($ROUTE, (req, res) => { ... })
+      - pattern: |
+          app.delete($ROUTE, (req, res) => { ... })
+      - pattern: |
+          app.patch($ROUTE, (req, res) => { ... })
+      - pattern: |
+          router.post($ROUTE, (req, res) => { ... })
+      - pattern: |
+          router.put($ROUTE, (req, res) => { ... })

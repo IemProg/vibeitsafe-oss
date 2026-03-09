@@ -1,0 +1,25 @@
+rules:
+  - id: sql-injection-raw-query
+    message: >
+      V04: Raw SQL query built with string concatenation or template literals.
+      User input interpolated into SQL enables injection attacks. Use
+      parameterized queries or a query builder with bound parameters.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          $DB.query("..." + $INPUT + "...")
+      - pattern: |
+          $DB.query(`...${...}...`)
+      - pattern: |
+          $DB.execute("..." + $INPUT + "...")
+      - pattern: |
+          $DB.execute(`...${...}...`)
+      - pattern: |
+          $DB.raw("..." + $INPUT + "...")
+      - pattern: |
+          $DB.raw(`...${...}...`)
+      - pattern: |
+          connection.query("..." + $INPUT + "...")
+      - pattern: |
+          pool.query(`...${...}...`)

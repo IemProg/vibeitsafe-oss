@@ -1,0 +1,19 @@
+rules:
+  - id: service-key-hardcoded
+    message: >
+      V05: A service role key or admin secret is hardcoded in a client-side
+      component or shared module. Service keys grant full database access and
+      must only be used in server-side code behind proper access controls.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          createClient($URL, "eyJ...")
+      - pattern: |
+          supabaseKey = "eyJ..."
+      - pattern: |
+          serviceRoleKey = "..."
+      - pattern: |
+          SUPABASE_SERVICE_ROLE_KEY = "..."
+      - pattern: |
+          const $KEY = "sk_..."

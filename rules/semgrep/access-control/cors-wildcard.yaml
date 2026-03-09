@@ -1,0 +1,21 @@
+rules:
+  - id: cors-wildcard
+    message: >
+      V16: CORS is configured with a wildcard origin (*), allowing any website
+      to make authenticated requests to your API. Specify allowed origins
+      explicitly to prevent cross-origin data theft.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          cors({ origin: "*" })
+      - pattern: |
+          cors({ origin: true })
+      - pattern: |
+          res.setHeader("Access-Control-Allow-Origin", "*")
+      - pattern: |
+          res.header("Access-Control-Allow-Origin", "*")
+      - pattern: |
+          "Access-Control-Allow-Origin": "*"
+      - pattern: |
+          headers.set("Access-Control-Allow-Origin", "*")

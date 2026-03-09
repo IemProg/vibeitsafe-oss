@@ -1,0 +1,15 @@
+rules:
+  - id: cookie-missing-secure
+    message: >
+      V25: Cookie is set without the Secure flag. Without Secure, cookies
+      can be transmitted over unencrypted HTTP connections, enabling
+      man-in-the-middle attacks. Set secure: true on all cookies.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          res.cookie($NAME, $VALUE, { ..., secure: false, ... })
+      - pattern: |
+          cookies().set($NAME, $VALUE, { ..., secure: false, ... })
+      - pattern: |
+          serialize($NAME, $VALUE, { ..., secure: false, ... })

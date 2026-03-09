@@ -1,0 +1,23 @@
+rules:
+  - id: vercel-env-in-client
+    message: >
+      V02: A secret or sensitive key is exposed via a NEXT_PUBLIC_ environment
+      variable. Variables prefixed with NEXT_PUBLIC_ are embedded in the client
+      bundle and visible to all users. Move secrets to server-only env vars.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY
+      - pattern: |
+          process.env.NEXT_PUBLIC_DATABASE_URL
+      - pattern: |
+          process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY
+      - pattern: |
+          process.env.NEXT_PUBLIC_API_SECRET
+      - pattern: |
+          process.env.NEXT_PUBLIC_SECRET_KEY
+      - pattern: |
+          process.env.NEXT_PUBLIC_OPENAI_API_KEY
+      - pattern: |
+          process.env.NEXT_PUBLIC_AWS_SECRET_ACCESS_KEY

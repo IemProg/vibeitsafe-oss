@@ -1,0 +1,17 @@
+rules:
+  - id: firebase-rules-bypass
+    message: >
+      V12: Firebase Admin SDK is used in client-accessible code, which bypasses
+      all Firestore security rules. The Admin SDK should only be used in
+      trusted server-side environments, never in client bundles.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          import $ADMIN from "firebase-admin"
+      - pattern: |
+          require("firebase-admin")
+      - pattern: |
+          admin.firestore()
+      - pattern: |
+          admin.auth()

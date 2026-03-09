@@ -1,0 +1,17 @@
+rules:
+  - id: clickjacking-frame-ancestors
+    message: >
+      V27: CSP frame-ancestors directive is set to a wildcard, allowing any
+      domain to embed your site in an iframe. This enables clickjacking.
+      Set frame-ancestors to 'self' or specific trusted domains.
+    severity: WARNING
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          "frame-ancestors *"
+      - pattern: |
+          "frame-ancestors http:"
+      - pattern: |
+          "frame-ancestors https:"
+      - pattern: |
+          "Content-Security-Policy": "... frame-ancestors * ..."

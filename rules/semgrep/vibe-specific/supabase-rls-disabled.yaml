@@ -1,0 +1,17 @@
+rules:
+  - id: supabase-rls-disabled
+    message: >
+      V01: Supabase client is used with service_role key or RLS is explicitly
+      disabled. This bypasses Row Level Security and exposes all data. Use the
+      anon key and enable RLS policies on every table.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          createClient($URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
+      - pattern: |
+          createClient($URL, $KEY, { auth: { persistSession: false } })
+      - pattern: |
+          supabaseAdmin = createClient(...)
+      - pattern: |
+          .rpc("disable_rls", ...)

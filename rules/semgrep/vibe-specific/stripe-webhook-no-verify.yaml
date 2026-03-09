@@ -1,0 +1,25 @@
+rules:
+  - id: stripe-webhook-no-verify
+    message: >
+      V09: Stripe webhook endpoint does not call stripe.webhooks.constructEvent()
+      to verify the signature. An attacker can forge webhook payloads and trigger
+      arbitrary business logic. Always verify the Stripe-Signature header.
+    severity: ERROR
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: |
+          app.post($ROUTE, (req, res) => {
+            ...
+            JSON.parse(req.body)
+            ...
+          })
+      - pattern: |
+          app.post($ROUTE, async (req, res) => {
+            ...
+            JSON.parse(req.body)
+            ...
+          })
+      - pattern: |
+          req.body.type
+      - pattern: |
+          event = JSON.parse($BODY)

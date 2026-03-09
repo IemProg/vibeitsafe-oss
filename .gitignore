@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vibesafe/
+.env
+*.log
+coverage/
