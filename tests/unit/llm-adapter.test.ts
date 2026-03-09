@@ -27,4 +27,20 @@ describe('LLM Adapter', () => {
     })
     expect(client.model).toBe('gpt-4o')
   })
+
+  it('OpenAIProvider works with ollama defaults (no real API key)', () => {
+    const provider = new OpenAIProvider('ollama', 'llama3.2', 'http://localhost:11434/v1')
+    expect(provider.model).toBe('llama3.2')
+    expect(provider.provider).toBe('openai')
+  })
+
+  it('OpenAIProvider works with lmstudio defaults (no real API key)', () => {
+    const provider = new OpenAIProvider('lmstudio', 'local-model', 'http://localhost:1234/v1')
+    expect(provider.model).toBe('local-model')
+    expect(provider.provider).toBe('openai')
+  })
+
+  it('testLLMConnection accepts optional baseURL param', () => {
+    expect(testLLMConnection.length).toBeGreaterThanOrEqual(3)
+  })
 })

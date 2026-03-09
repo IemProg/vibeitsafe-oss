@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const LLMProvider = z.enum(['claude', 'gemini', 'codex', 'none'])
+export const LLMProvider = z.enum(['claude', 'gemini', 'codex', 'ollama', 'lmstudio', 'none'])
 
 export const ConfigSchema = z.object({
   version: z.literal(1),
@@ -8,6 +8,7 @@ export const ConfigSchema = z.object({
     provider: LLMProvider,
     apiKey: z.string().optional(),
     model: z.string().optional(),
+    baseURL: z.string().optional(),
     configured: z.boolean().default(false),
   }),
   pro: z.object({
@@ -34,4 +35,6 @@ export const DEFAULT_MODELS: Record<string, string> = {
   claude: 'claude-sonnet-4-6',
   gemini: 'gemini-2.0-flash',
   codex: 'gpt-4o',
+  ollama: 'llama3.2',
+  lmstudio: 'local-model',
 }

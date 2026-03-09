@@ -30,7 +30,7 @@ export function createLLMClient(overrides?: { provider?: string; apiKey?: string
       'Or run without LLM: vibesafe scan (static analysis only)'
     )
   }
-  const { provider, apiKey, model } = config.llm
+  const { provider, apiKey, model, baseURL } = config.llm
   // All providers use OpenAI-compatible API
   switch (provider) {
     case 'claude':
@@ -39,6 +39,10 @@ export function createLLMClient(overrides?: { provider?: string; apiKey?: string
       return new OpenAIProvider(apiKey!, model!, 'https://generativelanguage.googleapis.com/v1beta/openai')
     case 'codex':
       return new OpenAIProvider(apiKey!, model!)
+    case 'ollama':
+      return new OpenAIProvider('ollama', model!, baseURL ?? 'http://localhost:11434/v1')
+    case 'lmstudio':
+      return new OpenAIProvider('lmstudio', model!, baseURL ?? 'http://localhost:1234/v1')
     default:
       throw new Error(`Unknown provider: ${provider}`)
   }
@@ -47,8 +51,9 @@ export function createLLMClient(overrides?: { provider?: string; apiKey?: string
 export async function testLLMConnection(
   provider: string,
   apiKey: string,
-  model: string
+  model: string,
+  baseURL?: string
 ): Promise<void> {
-  const client = new OpenAIProvider(apiKey, model)
+  const client = new OpenAIProvider(apiKey, model, baseURL)
   await client.complete([{ role: 'user', content: 'Reply with the word "ok" and nothing else.' }], { maxTokens: 10 })
 }

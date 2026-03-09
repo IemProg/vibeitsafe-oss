@@ -28,99 +28,150 @@ export async function runInit(opts: { reset?: boolean } = {}) {
       { name: 'Claude (Anthropic)  — Claude Code, claude.ai', value: 'claude' },
       { name: 'Gemini (Google)     — Gemini CLI, AI Studio', value: 'gemini' },
       { name: 'Codex (OpenAI)      — Codex CLI, ChatGPT',    value: 'codex'  },
+      { name: 'Ollama (Local)      — llama3.2, mistral, etc.',  value: 'ollama'   },
+      { name: 'LM Studio (Local)   — any model via localhost',  value: 'lmstudio' },
       { name: 'None / Skip         — Run static scan only',  value: 'none'   },
     ],
   }])
 
   let apiKey: string | undefined
   let model: string | undefined
+  let baseURL: string | undefined
+  const isLocalProvider = provider === 'ollama' || provider === 'lmstudio'
 
   if (provider !== 'none') {
-    const providerLabels: Record<string, string> = {
-      claude: 'Anthropic API key (sk-ant-...)',
-      gemini: 'Google AI API key (AIza...)',
-      codex:  'OpenAI API key (sk-...)',
-    }
-    const envVarNames: Record<string, string> = {
-      claude: 'ANTHROPIC_API_KEY',
-      gemini: 'GEMINI_API_KEY',
-      codex:  'OPENAI_API_KEY',
-    }
-
-    const envKey = process.env[envVarNames[provider]]
-    if (envKey) {
-      const { useEnv } = await inquirer.prompt([{
-        type: 'confirm',
-        name: 'useEnv',
-        message: `Found ${envVarNames[provider]} in environment. Use it?`,
-        default: true,
-      }])
-      if (useEnv) {
-        apiKey = envKey
+    if (isLocalProvider) {
+      // Local provider flow: baseURL + model, no API key
+      const defaults = {
+        ollama:   { endpoint: 'http://localhost:11434', baseURL: 'http://localhost:11434/v1', detectPath: '/api/tags' },
+        lmstudio: { endpoint: 'http://localhost:1234',  baseURL: 'http://localhost:1234/v1',  detectPath: '/v1/models' },
       }
-    }
+      const cfg = defaults[provider as 'ollama' | 'lmstudio']
 
-    if (!apiKey) {
-      const { key } = await inquirer.prompt([{
-        type: 'password',
-        name: 'key',
-        message: `Enter your ${providerLabels[provider]}:`,
-        mask: '*',
-        validate: (input: string) => input.trim().length > 10 || 'API key looks too short',
+      const { endpoint } = await inquirer.prompt([{
+        type: 'input',
+        name: 'endpoint',
+        message: `${provider === 'ollama' ? 'Ollama' : 'LM Studio'} endpoint:`,
+        default: cfg.endpoint,
       }])
-      apiKey = key.trim()
-    }
 
-    const defaultModel = DEFAULT_MODELS[provider]
-    const { useDefaultModel } = await inquirer.prompt([{
-      type: 'confirm',
-      name: 'useDefaultModel',
-      message: `Use default model (${defaultModel})?`,
-      default: true,
-    }])
+      baseURL = endpoint.replace(/\/+$/, '') + '/v1'
 
-    if (!useDefaultModel) {
-      const modelChoices: Record<string, Array<{ name: string; value: string }>> = {
-        claude: [
-          { name: 'claude-sonnet-4-6 (recommended)', value: 'claude-sonnet-4-6' },
-          { name: 'claude-haiku-4-5 (faster)', value: 'claude-haiku-4-5-20251001' },
-          { name: 'claude-opus-4-6 (most capable)', value: 'claude-opus-4-6' },
-        ],
-        gemini: [
-          { name: 'gemini-2.0-flash (recommended)', value: 'gemini-2.0-flash' },
-          { name: 'gemini-1.5-pro (more capable)', value: 'gemini-1.5-pro' },
-        ],
-        codex: [
-          { name: 'gpt-4o (recommended)', value: 'gpt-4o' },
-          { name: 'gpt-4o-mini (faster)', value: 'gpt-4o-mini' },
-        ],
+      // Auto-detect if running
+      const detectURL = endpoint.replace(/\/+$/, '') + cfg.detectPath
+      const spinner = ora(`Checking ${provider} at ${endpoint}...`).start()
+      try {
+        const resp = await fetch(detectURL, { signal: AbortSignal.timeout(3000) })
+        if (resp.ok) {
+          spinner.succeed(chalk.green(`${provider} is running`))
+        } else {
+          spinner.warn(chalk.yellow(`${provider} responded with status ${resp.status} — continuing anyway`))
+        }
+      } catch {
+        spinner.warn(chalk.yellow(`Could not reach ${provider} at ${endpoint} — make sure it's running before scanning`))
       }
+
+      const defaultModel = DEFAULT_MODELS[provider]
+      const modelPrompt = provider === 'ollama'
+        ? 'Which model? (e.g. llama3.2, mistral, codellama)'
+        : 'Model name (find it in LM Studio → loaded model ID):'
+
       const { selectedModel } = await inquirer.prompt([{
-        type: 'list',
+        type: 'input',
         name: 'selectedModel',
-        message: 'Select model:',
-        choices: modelChoices[provider],
+        message: modelPrompt,
+        default: defaultModel,
       }])
       model = selectedModel
-    } else {
-      model = defaultModel
-    }
 
-    const spinner = ora(`Testing connection to ${provider}...`).start()
-    try {
-      await testLLMConnection(provider, apiKey!, model!)
-      spinner.succeed(chalk.green(`Connected to ${model}`))
-    } catch (err: any) {
-      spinner.fail(chalk.red(`Connection failed: ${err.message}`))
-      const { continueAnyway } = await inquirer.prompt([{
+    } else {
+      // Cloud provider flow: API key + model selection
+      const providerLabels: Record<string, string> = {
+        claude: 'Anthropic API key (sk-ant-...)',
+        gemini: 'Google AI API key (AIza...)',
+        codex:  'OpenAI API key (sk-...)',
+      }
+      const envVarNames: Record<string, string> = {
+        claude: 'ANTHROPIC_API_KEY',
+        gemini: 'GEMINI_API_KEY',
+        codex:  'OPENAI_API_KEY',
+      }
+
+      const envKey = process.env[envVarNames[provider]]
+      if (envKey) {
+        const { useEnv } = await inquirer.prompt([{
+          type: 'confirm',
+          name: 'useEnv',
+          message: `Found ${envVarNames[provider]} in environment. Use it?`,
+          default: true,
+        }])
+        if (useEnv) {
+          apiKey = envKey
+        }
+      }
+
+      if (!apiKey) {
+        const { key } = await inquirer.prompt([{
+          type: 'password',
+          name: 'key',
+          message: `Enter your ${providerLabels[provider]}:`,
+          mask: '*',
+          validate: (input: string) => input.trim().length > 10 || 'API key looks too short',
+        }])
+        apiKey = key.trim()
+      }
+
+      const defaultModel = DEFAULT_MODELS[provider]
+      const { useDefaultModel } = await inquirer.prompt([{
         type: 'confirm',
-        name: 'continueAnyway',
-        message: 'Save config anyway? (You can fix the key later with vibesafe init)',
-        default: false,
+        name: 'useDefaultModel',
+        message: `Use default model (${defaultModel})?`,
+        default: true,
       }])
-      if (!continueAnyway) {
-        console.log('Aborted. Run vibesafe init to try again.')
-        process.exit(1)
+
+      if (!useDefaultModel) {
+        const modelChoices: Record<string, Array<{ name: string; value: string }>> = {
+          claude: [
+            { name: 'claude-sonnet-4-6 (recommended)', value: 'claude-sonnet-4-6' },
+            { name: 'claude-haiku-4-5 (faster)', value: 'claude-haiku-4-5-20251001' },
+            { name: 'claude-opus-4-6 (most capable)', value: 'claude-opus-4-6' },
+          ],
+          gemini: [
+            { name: 'gemini-2.0-flash (recommended)', value: 'gemini-2.0-flash' },
+            { name: 'gemini-1.5-pro (more capable)', value: 'gemini-1.5-pro' },
+          ],
+          codex: [
+            { name: 'gpt-4o (recommended)', value: 'gpt-4o' },
+            { name: 'gpt-4o-mini (faster)', value: 'gpt-4o-mini' },
+          ],
+        }
+        const { selectedModel } = await inquirer.prompt([{
+          type: 'list',
+          name: 'selectedModel',
+          message: 'Select model:',
+          choices: modelChoices[provider],
+        }])
+        model = selectedModel
+      } else {
+        model = defaultModel
+      }
+
+      const spinner = ora(`Testing connection to ${provider}...`).start()
+      try {
+        await testLLMConnection(provider, apiKey!, model!)
+        spinner.succeed(chalk.green(`Connected to ${model}`))
+      } catch (err: any) {
+        spinner.fail(chalk.red(`Connection failed: ${err.message}`))
+        const { continueAnyway } = await inquirer.prompt([{
+          type: 'confirm',
+          name: 'continueAnyway',
+          message: 'Save config anyway? (You can fix the key later with vibesafe init)',
+          default: false,
+        }])
+        if (!continueAnyway) {
+          console.log('Aborted. Run vibesafe init to try again.')
+          process.exit(1)
+        }
       }
     }
   }
@@ -138,6 +189,7 @@ export async function runInit(opts: { reset?: boolean } = {}) {
       provider: provider as any,
       apiKey,
       model,
+      baseURL,
       configured: provider !== 'none',
     },
     pro: { apiUrl: 'https://api.vibesafe.dev/v1' },

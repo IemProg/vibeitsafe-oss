@@ -66,4 +66,39 @@ describe('Config', () => {
     expect(result.scan.showTopN).toBe(3)
     expect(result.scan.excludePaths).toContain('node_modules')
   })
+
+  it('accepts ollama as a valid provider', () => {
+    const result = ConfigSchema.safeParse({
+      version: 1,
+      llm: { provider: 'ollama', model: 'llama3.2', baseURL: 'http://localhost:11434/v1', configured: true },
+    })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.llm.provider).toBe('ollama')
+      expect(result.data.llm.baseURL).toBe('http://localhost:11434/v1')
+    }
+  })
+
+  it('accepts lmstudio as a valid provider', () => {
+    const result = ConfigSchema.safeParse({
+      version: 1,
+      llm: { provider: 'lmstudio', model: 'local-model', baseURL: 'http://localhost:1234/v1', configured: true },
+    })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.llm.provider).toBe('lmstudio')
+      expect(result.data.llm.baseURL).toBe('http://localhost:1234/v1')
+    }
+  })
+
+  it('baseURL field is optional', () => {
+    const result = ConfigSchema.safeParse({
+      version: 1,
+      llm: { provider: 'claude', apiKey: 'test', configured: true },
+    })
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.llm.baseURL).toBeUndefined()
+    }
+  })
 })
