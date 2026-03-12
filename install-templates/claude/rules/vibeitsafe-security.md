@@ -1,10 +1,10 @@
 ---
-name: vibesafe-security
+name: vibeitsafe-security
 description: Security rules for writing safe code in vibe-coded applications.
 alwaysApply: true
 ---
 
-# VibeSafe Security Rules
+# VibeItSafe Security Rules
 
 When writing or modifying code, ALWAYS follow these rules:
 

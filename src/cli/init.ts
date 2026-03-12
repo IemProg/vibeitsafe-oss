@@ -7,13 +7,13 @@ import { testLLMConnection } from '../llm/adapter'
 import crypto from 'crypto'
 
 export async function runInit(opts: { reset?: boolean } = {}) {
-  console.log(chalk.bold('\n  VibeSafe — Security scanner for vibe-coded apps\n'))
+  console.log(chalk.bold('\n  VibeItSafe — Security scanner for vibe-coded apps\n'))
 
   if (configExists() && !opts.reset) {
     const { overwrite } = await inquirer.prompt([{
       type: 'confirm',
       name: 'overwrite',
-      message: 'VibeSafe is already initialized. Reconfigure?',
+      message: 'VibeItSafe is already initialized. Reconfigure?',
       default: false,
     }])
     if (!overwrite) return
@@ -165,11 +165,11 @@ export async function runInit(opts: { reset?: boolean } = {}) {
         const { continueAnyway } = await inquirer.prompt([{
           type: 'confirm',
           name: 'continueAnyway',
-          message: 'Save config anyway? (You can fix the key later with vibesafe init)',
+          message: 'Save config anyway? (You can fix the key later with vibeitsafe init)',
           default: false,
         }])
         if (!continueAnyway) {
-          console.log('Aborted. Run vibesafe init to try again.')
+          console.log('Aborted. Run vibeitsafe init to try again.')
           process.exit(1)
         }
       }
@@ -192,7 +192,7 @@ export async function runInit(opts: { reset?: boolean } = {}) {
       baseURL,
       configured: provider !== 'none',
     },
-    pro: { apiUrl: 'https://api.vibesafe.dev/v1' },
+    pro: { apiUrl: 'https://api.vibeitsafe.com/v1' },
     scan: { excludePaths: ['node_modules', '.next', 'dist', 'build', '.git', '*.test.*', '*.spec.*', 'migrations', 'docs'], failOn: 'never' as const, showTopN: 3 },
     telemetry: {
       enabled: telemetry,
@@ -200,11 +200,11 @@ export async function runInit(opts: { reset?: boolean } = {}) {
     },
   })
 
-  console.log(chalk.bold.green('\n  ✓ VibeSafe initialized!\n'))
+  console.log(chalk.bold.green('\n  ✓ VibeItSafe initialized!\n'))
   console.log('  Next steps:')
-  console.log(chalk.cyan('  vibesafe scan                    ') + '— scan current directory')
+  console.log(chalk.cyan('  vibeitsafe scan                    ') + '— scan current directory')
   if (provider !== 'none') {
-    console.log(chalk.cyan(`  vibesafe install --for ${provider.padEnd(7)} `) + `— install ${provider} skills + commands`)
+    console.log(chalk.cyan(`  vibeitsafe install --for ${provider.padEnd(7)} `) + `— install ${provider} skills + commands`)
   }
-  console.log(chalk.cyan('  vibesafe scan --help             ') + '— all options\n')
+  console.log(chalk.cyan('  vibeitsafe scan --help             ') + '— all options\n')
 }

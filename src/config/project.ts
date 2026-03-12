@@ -9,7 +9,7 @@ export interface ProjectConfig {
 }
 
 export function loadProjectConfig(configPath?: string): ProjectConfig | null {
-  const filePath = configPath ?? path.join(process.cwd(), '.vibesafe.yml')
+  const filePath = configPath ?? path.join(process.cwd(), '.vibeitsafe.yml')
   if (!fs.existsSync(filePath)) return null
 
   // Simple YAML-like parser for basic key: value pairs

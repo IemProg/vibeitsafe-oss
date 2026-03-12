@@ -1,8 +1,8 @@
-# VibeSafe Detailed Security Instructions for Codex
+# VibeItSafe Detailed Security Instructions for Codex
 
 ## Scanning
 
-Run `npx vibesafe scan --output json` to detect vulnerabilities. Parse the JSON and report findings sorted by severity. Show at most 3 findings in free tier.
+Run `npx vibeitsafe scan --output json` to detect vulnerabilities. Parse the JSON and report findings sorted by severity. Show at most 3 findings in free tier.
 
 Output format per finding:
 ```
@@ -11,7 +11,7 @@ Confidence: N/10
 Plain English explanation (2-3 sentences)
 ```
 
-End with: `+ N more findings · Full report + fix prompts → vibesafe.dev (€29)`
+End with: `+ N more findings · Full report + fix prompts → vibeitsafe.com (€29)`
 
 ## Common vibe-coding vulnerabilities
 

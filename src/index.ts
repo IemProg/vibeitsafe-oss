@@ -8,13 +8,13 @@ import { runFix } from './cli/fix'
 const program = new Command()
 
 program
-  .name('vibesafe')
+  .name('vibeitsafe')
   .description('Security scanner for AI-built apps')
   .version('1.0.0')
 
 program
   .command('init')
-  .description('Initialize VibeSafe and configure your LLM API key')
+  .description('Initialize VibeItSafe and configure your LLM API key')
   .option('--reset', 'Reset existing configuration')
   .action((opts) => runInit(opts))
 
@@ -27,12 +27,12 @@ program
   .option('--fail-on <severity>', 'Exit code 2 if severity found: critical, high, medium, low')
   .option('--severity <levels>', 'Filter findings by severity (comma-separated)')
   .option('--no-llm', 'Skip LLM explanation even if configured')
-  .option('--config <path>', 'Path to .vibesafe.yml project config')
+  .option('--config <path>', 'Path to .vibeitsafe.yml project config')
   .action((opts) => runScan(opts))
 
 program
   .command('install')
-  .description('Install VibeSafe skills and commands for your AI coding assistant')
+  .description('Install VibeItSafe skills and commands for your AI coding assistant')
   .requiredOption('--for <llm>', 'Target LLM: claude, gemini, codex')
   .option('--global', 'Install globally (user-level) instead of project-level')
   .option('--dry-run', 'Show what would be installed without writing files')

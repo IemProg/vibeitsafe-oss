@@ -4,7 +4,7 @@ import fs from 'fs'
 import crypto from 'crypto'
 import { Config, ConfigSchema } from './schema'
 
-const CONFIG_DIR = path.join(os.homedir(), '.vibesafe')
+const CONFIG_DIR = path.join(os.homedir(), '.vibeitsafe')
 const CONFIG_FILE = path.join(CONFIG_DIR, 'config.json')
 const KEY_FILE = path.join(CONFIG_DIR, '.keyfile')
 
@@ -18,12 +18,12 @@ export function configExists(): boolean {
 
 export function loadConfig(): Config {
   if (!configExists()) {
-    throw new Error('VibeSafe not initialized. Run: vibesafe init')
+    throw new Error('VibeItSafe not initialized. Run: vibeitsafe init')
   }
   const raw = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf-8'))
   const parsed = ConfigSchema.safeParse(raw)
   if (!parsed.success) {
-    throw new Error(`Config corrupted. Run: vibesafe init --reset\n${parsed.error.message}`)
+    throw new Error(`Config corrupted. Run: vibeitsafe init --reset\n${parsed.error.message}`)
   }
   // Decrypt API key if present
   if (parsed.data.llm.apiKey) {

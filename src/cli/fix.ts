@@ -6,9 +6,9 @@ import { generateLocalFix } from '../llm/local-fix'
 import { loadConfig } from '../config/config'
 
 export async function runFix(findingId: string, _opts: any) {
-  const cacheFile = path.join(process.cwd(), '.vibesafe', 'last-scan.json')
+  const cacheFile = path.join(process.cwd(), '.vibeitsafe', 'last-scan.json')
   if (!fs.existsSync(cacheFile)) {
-    console.log(chalk.red('No recent scan found. Run: vibesafe scan'))
+    console.log(chalk.red('No recent scan found. Run: vibeitsafe scan'))
     process.exit(1)
   }
 
@@ -36,7 +36,7 @@ export async function runFix(findingId: string, _opts: any) {
     console.log()
     console.log(fix)
     console.log()
-    console.log(chalk.gray('Note: Local LLM fix (free). Pro fix prompts include full context + test suite → vibesafe.dev'))
+    console.log(chalk.gray('Note: Local LLM fix (free). Pro fix prompts include full context + test suite → vibeitsafe.com'))
   } catch (err: any) {
     spinner.fail(`Fix generation failed: ${err.message}`)
     process.exit(1)

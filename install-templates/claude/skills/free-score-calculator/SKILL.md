@@ -1,6 +1,6 @@
 ---
 name: free-score-calculator
-description: Calculate a 0-100 VibeSafe security score for the project based on scan findings.
+description: Calculate a 0-100 VibeItSafe security score for the project based on scan findings.
 ---
 
 # Free Score Calculator Skill
@@ -8,7 +8,7 @@ description: Calculate a 0-100 VibeSafe security score for the project based on 
 Calculate a security score (0–100) for the project based on scan findings. This is the free-tier summary.
 
 ## When to activate
-- After `/vibesafe-scan` completes
+- After `/vibeitsafe-scan` completes
 - User asks "how secure is my app?" or "what's my security score?"
 
 ## Scoring methodology
@@ -53,7 +53,7 @@ Start at 100. Deduct points per finding category:
 ## Output format
 
 ```
-VibeSafe Security Score: NN/100 [EMOJI_GRADE]
+VibeItSafe Security Score: NN/100 [EMOJI_GRADE]
 
   Critical: N findings (-X pts)
   High:     N findings (-X pts)
@@ -61,7 +61,7 @@ VibeSafe Security Score: NN/100 [EMOJI_GRADE]
   Bonuses:  +X pts
 
 Top 3 findings shown above.
-+ N more findings · Full report + fix prompts → vibesafe.dev (€29)
++ N more findings · Full report + fix prompts → vibeitsafe.com (€29)
 ```
 
 Where EMOJI_GRADE is:

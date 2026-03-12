@@ -1,5 +1,5 @@
 ---
-name: vibesafe-vibe-patterns
+name: vibeitsafe-vibe-patterns
 description: Common dangerous patterns in vibe-coded apps and how to fix them.
 alwaysApply: false
 globs:
@@ -10,7 +10,7 @@ globs:
   - "**/*.py"
 ---
 
-# VibeSafe Vibe-Coding Anti-Patterns
+# VibeItSafe Vibe-Coding Anti-Patterns
 
 These are the most common security mistakes in apps built with AI assistance ("vibe coding"). When you see these patterns, flag them and suggest fixes.
 

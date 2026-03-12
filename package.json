@@ -1,9 +1,9 @@
 {
-  "name": "vibesafe",
+  "name": "vibeitsafe",
   "version": "1.0.0",
-  "description": "Security scanner for AI-built apps",
+  "description": "Open source security scanner for vibe-coded apps. Find secrets, vulnerabilities, and security issues before your users do.",
   "bin": {
-    "vibesafe": "./dist/index.js"
+    "vibeitsafe": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
@@ -42,11 +42,18 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "keywords": ["security", "scanner", "ai", "vibe-coding", "semgrep", "nextjs"],
+  "keywords": [
+    "security",
+    "scanner",
+    "ai",
+    "vibe-coding",
+    "semgrep",
+    "nextjs"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vibesafe/vibesafe"
+    "url": "https://github.com/IemProg/vibeitsafe-oss"
   },
-  "homepage": "https://vibesafe.dev"
+  "homepage": "https://vibeitsafe.com"
 }

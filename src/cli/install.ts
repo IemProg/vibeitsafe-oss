@@ -18,21 +18,21 @@ interface InstallFile {
 
 const INSTALL_MANIFEST: Record<LLMTarget, InstallFile[]> = {
   claude: [
-    { src: 'commands/vibesafe-scan.md', dest: '.claude/commands/vibesafe-scan.md', description: '/vibesafe-scan slash command' },
+    { src: 'commands/vibeitsafe-scan.md', dest: '.claude/commands/vibeitsafe-scan.md', description: '/vibeitsafe-scan slash command' },
     { src: 'skills/secret-detection/SKILL.md', dest: '.claude/skills/secret-detection/SKILL.md', description: 'Secret detection skill' },
     { src: 'skills/semgrep-scan/SKILL.md', dest: '.claude/skills/semgrep-scan/SKILL.md', description: 'Semgrep scan skill' },
     { src: 'skills/free-score-calculator/SKILL.md', dest: '.claude/skills/free-score-calculator/SKILL.md', description: 'Score calculator skill' },
-    { src: 'rules/vibesafe-security.md', dest: '.claude/rules/vibesafe-security.md', description: 'Security coding rules' },
-    { src: 'rules/vibesafe-vibe-patterns.md', dest: '.claude/rules/vibesafe-vibe-patterns.md', description: 'Vibe-coding security patterns' },
+    { src: 'rules/vibeitsafe-security.md', dest: '.claude/rules/vibeitsafe-security.md', description: 'Security coding rules' },
+    { src: 'rules/vibeitsafe-vibe-patterns.md', dest: '.claude/rules/vibeitsafe-vibe-patterns.md', description: 'Vibe-coding security patterns' },
     { src: 'settings-hooks.json', dest: '.claude/settings.json', description: 'Real-time security hooks', merge: true },
   ],
   gemini: [
-    { src: 'GEMINI.md', dest: 'GEMINI.md', description: 'VibeSafe security instructions for Gemini', appendMode: true },
-    { src: 'tools/vibesafe.json', dest: '.gemini/tools/vibesafe.json', description: 'VibeSafe tool definition for Gemini CLI' },
+    { src: 'GEMINI.md', dest: 'GEMINI.md', description: 'VibeItSafe security instructions for Gemini', appendMode: true },
+    { src: 'tools/vibeitsafe.json', dest: '.gemini/tools/vibeitsafe.json', description: 'VibeItSafe tool definition for Gemini CLI' },
   ],
   codex: [
-    { src: 'AGENTS.md', dest: 'AGENTS.md', description: 'VibeSafe security instructions for Codex', appendMode: true },
-    { src: 'vibesafe-instructions.md', dest: '.codex/vibesafe.md', description: 'VibeSafe detailed scan instructions' },
+    { src: 'AGENTS.md', dest: 'AGENTS.md', description: 'VibeItSafe security instructions for Codex', appendMode: true },
+    { src: 'vibeitsafe-instructions.md', dest: '.codex/vibesafe.md', description: 'VibeItSafe detailed scan instructions' },
   ],
 }
 
@@ -51,7 +51,7 @@ export async function runInstall(opts: {
 
   const destBase = opts.global ? getGlobalDir(target) : process.cwd()
 
-  console.log(chalk.bold(`\n  Installing VibeSafe for ${target}\n`))
+  console.log(chalk.bold(`\n  Installing VibeItSafe for ${target}\n`))
   console.log(`  Installing to: ${chalk.cyan(destBase)}\n`)
 
   if (opts.dryRun) {
@@ -74,9 +74,9 @@ export async function runInstall(opts: {
 
       if (file.appendMode && fs.existsSync(destPath)) {
         const existing = fs.readFileSync(destPath, 'utf-8')
-        if (!existing.includes('<!-- vibesafe -->')) {
+        if (!existing.includes('<!-- vibeitsafe -->')) {
           const addition = fs.readFileSync(srcPath, 'utf-8')
-          fs.writeFileSync(destPath, `${existing}\n\n<!-- vibesafe -->\n${addition}`)
+          fs.writeFileSync(destPath, `${existing}\n\n<!-- vibeitsafe -->\n${addition}`)
           results.push({ file: file.dest, action: 'appended', success: true })
         } else {
           results.push({ file: file.dest, action: 'already installed', success: true })
@@ -118,7 +118,7 @@ export async function runInstall(opts: {
     console.log(`  ${icon}  ${r.action.padEnd(20)} ${chalk.gray(r.file)}`)
   }
 
-  console.log(chalk.bold.green(`\n  ✓ VibeSafe installed for ${target}\n`))
+  console.log(chalk.bold.green(`\n  ✓ VibeItSafe installed for ${target}\n`))
   printPostInstallInstructions(target)
 }
 
@@ -150,17 +150,17 @@ function printPostInstallInstructions(target: LLMTarget) {
   const instructions: Record<LLMTarget, string[]> = {
     claude: [
       'Open Claude Code in your project directory',
-      'Run: /vibesafe-scan  to scan current changes',
+      'Run: /vibeitsafe-scan  to scan current changes',
       'Hooks are now active — you\'ll see warnings as you code',
     ],
     gemini: [
       'Open Gemini CLI in your project directory',
-      'Gemini will now follow VibeSafe security rules automatically',
-      'Run: gemini "scan this project for security issues using VibeSafe"',
+      'Gemini will now follow VibeItSafe security rules automatically',
+      'Run: gemini "scan this project for security issues using VibeItSafe"',
     ],
     codex: [
       'Open Codex CLI in your project directory',
-      'Codex will now follow VibeSafe security instructions',
+      'Codex will now follow VibeItSafe security instructions',
       'Run: codex "run a security scan on this project"',
     ],
   }

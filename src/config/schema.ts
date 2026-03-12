@@ -13,7 +13,7 @@ export const ConfigSchema = z.object({
   }),
   pro: z.object({
     token: z.string().optional(),
-    apiUrl: z.string().default('https://api.vibesafe.dev/v1'),
+    apiUrl: z.string().default('https://api.vibeitsafe.com/v1'),
   }).default({}),
   scan: z.object({
     excludePaths: z.array(z.string()).default([

@@ -26,8 +26,8 @@ export function createLLMClient(overrides?: { provider?: string; apiKey?: string
   const config = loadConfig()
   if (!config.llm.configured || config.llm.provider === 'none') {
     throw new Error(
-      'No LLM configured. Run: vibesafe init\n' +
-      'Or run without LLM: vibesafe scan (static analysis only)'
+      'No LLM configured. Run: vibeitsafe init\n' +
+      'Or run without LLM: vibeitsafe scan (static analysis only)'
     )
   }
   const { provider, apiKey, model, baseURL } = config.llm

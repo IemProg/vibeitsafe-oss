@@ -23,7 +23,7 @@ export async function runScan(opts: {
   const projectConfig = opts.config ? loadProjectConfig(opts.config) : null
   const targetPath = path.resolve(opts.path)
 
-  console.log(chalk.bold(`\n  VibeSafe v1.0.0 · Security Scan`))
+  console.log(chalk.bold(`\n  VibeItSafe v1.0.0 · Security Scan`))
   console.log(`  Scanning: ${chalk.cyan(targetPath)}\n`)
 
   // Check dependencies
@@ -67,8 +67,8 @@ export async function runScan(opts: {
     framework: phase1Results.detectedFramework,
   }
 
-  // Cache results for `vibesafe fix`
-  const cacheDir = path.join(process.cwd(), '.vibesafe')
+  // Cache results for `vibeitsafe fix`
+  const cacheDir = path.join(process.cwd(), '.vibeitsafe')
   fs.mkdirSync(cacheDir, { recursive: true })
   fs.writeFileSync(
     path.join(cacheDir, 'last-scan.json'),

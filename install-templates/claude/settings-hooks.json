@@ -2,9 +2,9 @@
   "hooks": {
     "PreToolUse": [
       {
-        "name": "vibesafe-pre-commit-secret-check",
+        "name": "vibeitsafe-pre-commit-secret-check",
         "matcher": "Bash",
-        "hooks": [{ "type": "command", "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'git commit'; then echo '[VibeSafe] Checking for secrets in staged files...' && npx vibesafe scan --output json 2>/dev/null | node -e \"const d=JSON.parse(require('fs').readFileSync('/dev/stdin','utf8'));if(d.findings?.some(f=>f.category==='secrets')){console.error('[VibeSafe] SECRETS DETECTED - review before committing');process.exit(1)}\" 2>/dev/null || true; fi" }]
+        "hooks": [{ "type": "command", "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'git commit'; then echo '[VibeItSafe] Checking for secrets in staged files...' && npx vibeitsafe scan --output json 2>/dev/null | node -e \"const d=JSON.parse(require('fs').readFileSync('/dev/stdin','utf8'));if(d.findings?.some(f=>f.category==='secrets')){console.error('[VibeItSafe] SECRETS DETECTED - review before committing');process.exit(1)}\" 2>/dev/null || true; fi" }]
       }
     ]
   }

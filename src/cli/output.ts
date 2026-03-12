@@ -30,7 +30,7 @@ export function renderTerminalOutput(result: ScanResult, opts: { showTopN: numbe
 
   if (topFindings.length === 0) {
     console.log(chalk.green.bold('  ✓ No critical or high-severity issues found'))
-    console.log(chalk.gray('  Tip: Run `vibesafe scan --severity low` to see all findings'))
+    console.log(chalk.gray('  Tip: Run `vibeitsafe scan --severity low` to see all findings'))
   } else {
     console.log(chalk.bold(`  ── Top Findings (${topFindings.length} of ${findings.length}) `) + chalk.gray('─'.repeat(20)))
     console.log()
@@ -57,7 +57,7 @@ export function renderTerminalOutput(result: ScanResult, opts: { showTopN: numbe
   if (hiddenCount > 0) {
     console.log()
     console.log(chalk.gray(`  + ${hiddenCount} more finding${hiddenCount > 1 ? 's' : ''} hidden`))
-    console.log(chalk.cyan('  Full report + fix prompts → vibesafe.dev') + chalk.gray('  (€29 one-time)'))
+    console.log(chalk.cyan('  Full report + fix prompts → vibeitsafe.com') + chalk.gray('  (€29 one-time)'))
   }
 
   console.log()
@@ -70,7 +70,7 @@ export function renderTerminalOutput(result: ScanResult, opts: { showTopN: numbe
 
   if (findings.length > 0) {
     console.log(chalk.gray('  Pro audit: LLM business logic review + fix prompts + PDF report'))
-    console.log(chalk.cyan('  → vibesafe.dev/upgrade') + chalk.gray('  or  ') + chalk.cyan('vibesafe scan --upgrade'))
+    console.log(chalk.cyan('  → vibeitsafe.com/upgrade') + chalk.gray('  or  ') + chalk.cyan('vibeitsafe scan --upgrade'))
     console.log()
   }
 }
@@ -103,7 +103,7 @@ export function renderJsonOutput(result: ScanResult): string {
 
 export function renderMarkdownOutput(result: ScanResult): string {
   const lines: string[] = [
-    `# VibeSafe Scan Report`,
+    `# VibeItSafe Scan Report`,
     ``,
     `**Score:** ${result.score}/100`,
     `**Scanned:** ${result.scanPath}`,

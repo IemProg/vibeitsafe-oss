@@ -1,12 +1,12 @@
-# VibeSafe Security Agent
+# VibeItSafe Security Agent
 
-This project uses VibeSafe for automated security scanning. Follow these instructions when working on code.
+This project uses VibeItSafe for automated security scanning. Follow these instructions when working on code.
 
 ## Available commands
 
 Run a security scan:
 ```bash
-npx vibesafe scan --output json
+npx vibeitsafe scan --output json
 ```
 
 ## Security rules (always apply)
@@ -20,8 +20,8 @@ npx vibesafe scan --output json
 
 ## Before committing
 
-Run `npx vibesafe scan` and fix any critical/high findings before committing code.
+Run `npx vibeitsafe scan` and fix any critical/high findings before committing code.
 
 ## Detailed instructions
 
-See `vibesafe-instructions.md` for comprehensive security patterns and anti-patterns.
+See `vibeitsafe-instructions.md` for comprehensive security patterns and anti-patterns.

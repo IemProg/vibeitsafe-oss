@@ -9,7 +9,7 @@ Run targeted Semgrep rules to detect security vulnerabilities common in vibe-cod
 
 ## When to activate
 - User asks for a deep security scan or static analysis
-- During `/vibesafe-scan` as part of the full scan pipeline
+- During `/vibeitsafe-scan` as part of the full scan pipeline
 - When reviewing auth or API route code
 
 ## Key rules to check
@@ -39,7 +39,7 @@ Run targeted Semgrep rules to detect security vulnerabilities common in vibe-cod
 ## Execution
 
 ```bash
-npx vibesafe scan --output json 2>/dev/null
+npx vibeitsafe scan --output json 2>/dev/null
 ```
 
 If Semgrep is installed, run targeted rules:

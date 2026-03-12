@@ -9,7 +9,7 @@ Scan files for hardcoded secrets and credentials that should never be in source 
 
 ## When to activate
 - User asks to check for secrets, keys, or credentials
-- During `/vibesafe-scan` when checking for leaked secrets
+- During `/vibeitsafe-scan` when checking for leaked secrets
 - Before any git commit (via hooks)
 
 ## Detection patterns
@@ -39,10 +39,10 @@ Scan files for hardcoded secrets and credentials that should never be in source 
 
 Use Bash to scan:
 ```bash
-npx vibesafe scan --output json 2>/dev/null
+npx vibeitsafe scan --output json 2>/dev/null
 ```
 
-If vibesafe is not available, fall back to grep-based detection:
+If vibeitsafe is not available, fall back to grep-based detection:
 ```bash
 grep -rnE '(sk_live_|sk_test_|AKIA[0-9A-Z]{16}|ghp_[a-zA-Z0-9]{36}|-----BEGIN.*PRIVATE KEY)' --include='*.ts' --include='*.js' --include='*.py' --include='*.env*' . 2>/dev/null | grep -v node_modules | grep -v '.test.' | head -20
 ```
